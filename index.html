@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>TWO HEARTS</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="canvas"></canvas>
+
+<div id="hudText" class="hidden"></div>
+<button class="jump hidden" id="jumpP1" data-jump="p1">LOMPAT<br>Aiden</button>
+<button class="jump hidden" id="jumpP2" data-jump="p2">LOMPAT<br>Mira</button>
+
+<div id="menu" class="screen">
+  <h1>TWO HEARTS</h1>
+  <p class="sub">A Journey Beyond Love</p>
+  <div class="chars"><span>🧑</span><span>👧</span></div>
+  <button id="btnPlay">PLAY</button>
+</div>
+
+<div id="tutorial" class="screen hidden">
+  <h2>Cara Main</h2>
+  <ul>
+    <li><b>Aiden (kiri):</b> geser jari di sisi kiri layar untuk jalan, tombol LOMPAT kiri bawah untuk lompat.</li>
+    <li><b>Mira (kanan):</b> geser jari di sisi kanan layar, tombol LOMPAT kanan bawah.</li>
+    <li><b>Keyboard:</b> Aiden = A/D + W, Mira = ←/→ + ↑</li>
+    <li><b>Tujuan:</b> bawa kedua karakter ke ❤️ di ujung level.</li>
+  </ul>
+  <button id="btnStart">MULAI</button>
+</div>
+
+<div id="win" class="screen hidden">
+  <h2>Level Selesai! 💖</h2>
+  <p>Aiden & Mira sampai di ❤️ bersama-sama.</p>
+  <button id="btnAgain">MAIN LAGI</button>
+</div>
+
+<div id="rotate">Putar HP ke mode landscape 📱</div>
+
+<script type="module" src="js/game.js"></script>
+</body>
+</html>
