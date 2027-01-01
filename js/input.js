@@ -7,7 +7,7 @@ const JOY_RANGE = 60;
 const held = new Set();
 const touchMove = { p1: 0, p2: 0 };
 const jumpReq = { p1: false, p2: false };
-const joys = new Map(); // pointerId -> { p, ox }
+const joys = new Map();
 
 export function getMove(p) {
   let m = touchMove[p];
@@ -19,6 +19,20 @@ export function getMove(p) {
 export function consumeJump(p) {
   const v = jumpReq[p];
   jumpReq[p] = false;
+  return v;
+}
+
+export function getMoveAny() {
+  let m = touchMove.p1 + touchMove.p2;
+  if (held.has('KeyA') || held.has('ArrowLeft')) m -= 1;
+  if (held.has('KeyD') || held.has('ArrowRight')) m += 1;
+  return Math.max(-1, Math.min(1, m));
+}
+
+export function consumeJumpAny() {
+  const v = jumpReq.p1 || jumpReq.p2;
+  jumpReq.p1 = false;
+  jumpReq.p2 = false;
   return v;
 }
 
@@ -41,7 +55,7 @@ export function initInput() {
       jumpReq[jumpBtn.dataset.jump] = true;
       return;
     }
-    if (e.target.closest?.('button')) return; // biar tombol menu tetap bisa diklik
+    if (e.target.closest?.('button, input')) return;
     const p = e.clientX < window.innerWidth / 2 ? 'p1' : 'p2';
     joys.set(e.pointerId, { p, ox: e.clientX });
   });
