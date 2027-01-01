@@ -13,7 +13,7 @@ html, body {
   gap: 14px; padding: 20px; text-align: center; color: #fff;
   background: linear-gradient(#2b1650, #ff7ea8);
 }
-}
+
 .hidden { display: none !important; }
 
 h1 { font-size: clamp(36px, 8vw, 64px); letter-spacing: 4px; text-shadow: 0 4px 0 #8a1f52; }
